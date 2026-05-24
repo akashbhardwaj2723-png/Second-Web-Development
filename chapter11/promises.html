@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+</body>
+<script>
+  // promise is the handle this code successfull,fail,completed;
+  // promises created
+  let loginStatus=false;
+  let myPromise=new Promise((resolve,reject)=>{
+    if(loginStatus){
+     resolve({status:1,msg:"promisese resolve"})
+    }else{
+    reject({status:0,msg:"Invalid UserName or Password"}) 
+  }
+})
+//proises operation use to then kay or then kay handle the resolve
+//resolve=work succssfull
+  myPromise.then((res)=>{
+    console.log(res);
+    
+  })
+  //promises use to catch kay or catch kay handle reject
+  //reject=work failure
+  .catch((err)=>{
+    console.log(err);
+    
+  })
+  let DoneTask=(taskNumber,time)=>{
+    return new Promise((resolve,reject)=>{
+      // console.log("task",taskNumber);
+      resolve("task"+taskNumber);
+      
+    },time)
+  }
+  DoneTask(1,1000)
+  .then((res)=>DoneTask(2,2000))
+  .then((res)=>DoneTask(3,3000));
+  let doHomeWork=(Subject)=>{
+    return new Promise((resolve,reject)=>{
+      setTimeout(()=>{
+        resolve(`${Subject} home work Done`)
+      })
+    })
+  }
+  let finishHomework=async()=>{
+  //   let mayTask0=await doHomeWork("hindi");
+  //   console.log(mayTask0);
+  //   let mayTask1=await doHomeWork("English");
+  //   console.log(mayTask1);
+  //   let mayTask2=await doHomeWork("Math");
+  //   console.log(mayTask2);
+  //   console.log("All Work Complected");
+    
+   
+  
+  let allPromises=await Promise.all([
+    doHomeWork("hindi"),
+    myPromise,
+    DoneTask(1,2000),
+    doHomeWork("Math"),
+    doHomeWork("English"),
+  ]
+)}
+  console.log(allPromises);
+  console.log("My all task Done");
+     finishHomework();
+  
+</script>
+</html>

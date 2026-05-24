@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <button>White</button>
+  <button>Black</button>
+  <button>Red</button>
+</body>
+<script>
+  let bodyElement=document.querySelector("body")
+  let allButton=document.querySelectorAll("button")
+
+  allButton.forEach((btn)=>{
+    btn.addEventListener("click",()=>{
+      localStorage.setItem("COLORTHEME", btn.innerHTML.toLocaleUpperCase())
+      localStorage.setItem("Time",new Date().toLocaleTimeString());
+       localStorage.setItem("TimeXman",new Date().toLocaleTimeString());
+
+      setColorThemeBody();
+      })
+      
+  });
+      let setColorThemeBody=()=>{
+        let color=localStorage.getItem("COLORTHEME");
+        bodyElement.style.background=color;
+        }
+        setColorThemeBody();
+        localStorage.removeItem("TIME")
+        // localStorage.clear();
+        console.log (localStorage.key(2));
+//   localStorage.setItem("UserName","Akash Bhardwaj");
+//  console.log(localStorage.getItem("UserName"));
+</script>
+</html>

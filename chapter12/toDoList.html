@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: serif;
+
+    }
+
+    body {
+      background-color: white;
+      color: blueviolet;
+      box-shadow: #454545;
+      text-align: center;
+    }
+
+    h1 {
+      color: lab(34.31% 32.96 -68.99);
+      margin-top: 20px;
+    }
+
+    mainToDoList {
+      width: 80%;
+      margin: 20px auto;
+      padding: 20px;
+      background-color: #fff;
+      box-shadow: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    input {
+      width: 70%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin-left: 10px;
+      border: none;
+      border-radius: 4px;
+      background-color: aqua;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:haver {
+      background-color: #454545;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin-top: 10px;
+    }
+
+    li {
+      background-color: rgb(199, 210, 210);
+      margin-left: 200px;
+      margin-right: 270px;
+      padding: 10px;
+      border: 1px solid black;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    li button {
+      background-color: darkcyan;
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>My TODo List</h1>
+  <div class="mainToDoList">
+    <div>
+      <input type="text " id="todoInput" placeholder="Add a new task...">
+      <button id="addToDoBtn">Add Task</button>
+    </div>
+    <ul id="todoList">
+
+    </ul>
+  </div>
+</body>
+<script>
+  let addBtn = document.querySelector("#addToDoBtn")
+  let todoInput = document.querySelector("#todoInput")
+  let todoList = localStorage.getItem("Tooo") ? JSON.parse(localStorage.getItem("Tooo")) : [];
+  let todoListli = document.querySelector("#todoList")
+  addBtn.addEventListener("click", () => {
+    let obj = {
+      tittle: todoInput.value,
+      isStatus: true
+    }
+    todoList.push(obj)
+    localStorage.setItem("Tooo", JSON.stringify(todoList))
+    showAllTodoList();
+  })
+  //  [
+  //   {
+  //     tittle:"HTML contant"
+  //   }
+  //  ]
+  let showAllTodoList = () => {
+    let todoList = localStorage.getItem("Tooo") ? JSON.parse(localStorage.getItem("Tooo")) : [];
+    let list = ''
+    todoList.forEach((item, index) => {
+      list += ` <li><span onclick="taskMark(${index})" style="text-decoration:${item.isStatus ? '' : 'line-through'}">${index + 1}${item.tittle}</span> <button> &times; </button> </li>`
+    });
+    todoListli.innerHTML = list
+  }
+  showAllTodoList();
+  let taskMark = (currentIndex) => {
+    console.log(todoList);
+    todoList[currentIndex].isStatus = !todoList[currentIndex].isStatus
+    localStorage.setItem("Tooo", JSON.stringify(todoList))
+    showAllTodoList();
+  }
+</script>
+
+
+</html>

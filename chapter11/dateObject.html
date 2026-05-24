@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body{
+      display: flex;
+      justify-content: center;
+      height: 100vh;
+      font-family: serif;
+      align-items: center;
+      font-size: 50px;
+      background-color:gray;
+    }
+    h1{
+      color:lightgreen
+    }
+  </style>
+</head>
+<body>
+   <h1>
+
+   </h1>
+</body>
+<script>// current date
+  // console.log("hai archana ji");
+   let currentDate=new Date();
+  // console.log(currentDate);
+  //curtrent year
+  console.log(currentDate.getFullYear());
+  //current month
+  console.log(currentDate.getMonth());
+//current date
+  console.log(currentDate.getDate());
+  //current day
+  console.log(currentDate.getDay());
+  //current hourse
+  console.log(currentDate.getHours());
+  //current minute
+  console.log(currentDate.getMinutes());
+  //current secund
+  console.log(currentDate.getSeconds());
+  // local date farmarte
+  console.log(currentDate.toLocaleDateString());
+  // local time String
+  console.log(currentDate.toLocaleTimeString());
+  let currectTime=document.querySelector("h1");
+  setInterval(()=>{
+    let currentDate=new Date();
+  currectTime.innerHTML=currentDate.toLocaleTimeString();
+  },1000)
+  
+</script>
+</html>
